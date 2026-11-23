@@ -13,6 +13,5 @@ public interface AppointmentService {
 
     List<AppointmentDto> getAppointmentsByPatientId(Long patientId);
 
-    void cancelAppointment(Long id);
+    void cancelAppointment(Long id, Long patientId);
 }
-

@@ -3,6 +3,7 @@ package com.project.appointmentbooking.controller;
 import com.project.appointmentbooking.dto.AppointmentDto;
 import com.project.appointmentbooking.service.AppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +24,7 @@ public class AppointmentController {
 
     @PostMapping
     public ResponseEntity<AppointmentDto> book(@RequestBody AppointmentDto dto) {
-        return ResponseEntity.ok(appointmentService.bookAppointment(dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(appointmentService.bookAppointment(dto));
     }
 
     @GetMapping("/{id}")
@@ -41,11 +42,10 @@ public class AppointmentController {
         return ResponseEntity.ok(appointmentService.getAppointmentsByPatientId(patientId));
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> cancel(@PathVariable Long id) {
-        appointmentService.cancelAppointment(id);
+    public ResponseEntity<Void> cancel(
+            @PathVariable Long id, @RequestParam Long patientId) {
+        appointmentService.cancelAppointment(id, patientId);
         return ResponseEntity.noContent().build(); // ✅ properly closed
     }
 
     }
-
-

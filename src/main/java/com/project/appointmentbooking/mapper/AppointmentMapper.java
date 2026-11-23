@@ -19,6 +19,7 @@ public class AppointmentMapper {
 
     public static AppointmentDto toDto(Appointment appointment) {
         AppointmentDto dto = new AppointmentDto();
+        dto.setId(appointment.getId());
         dto.setDoctorId(appointment.getDoctor().getId());
         dto.setPatientId(appointment.getPatient().getId());
         dto.setDate(appointment.getDate());

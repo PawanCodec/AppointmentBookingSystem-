@@ -32,7 +32,7 @@ public class PatientServiceImpl implements PatientService {
 
     private PatientDto mapToDto(Patient patient) {
         return PatientDto.builder()
-
+                .id(patient.getId())
                 .firstName(patient.getFirstName())
                 .age(patient.getAge())
                 .sex(patient.getSex())
